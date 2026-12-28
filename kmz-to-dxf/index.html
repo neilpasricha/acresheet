@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob: https://basemap.nationalmap.gov; connect-src 'self' https://basemap.nationalmap.gov https://planetarycomputer.microsoft.com https://abacus.jasoncameron.dev; object-src 'none'; base-uri 'none'; form-action 'self'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KMZ to DXF converter for AutoCAD: free, real coordinates | Acresheet</title>
+<meta name="description" content="Convert KMZ or KML to a DXF drawing in UTM feet or metres. Folders become layers and outlines come in closed. Free, and your file is never uploaded.">
+<link rel="canonical" href="https://neilpasricha.github.io/acresheet/kmz-to-dxf/">
+<link rel="icon" href="/acresheet/icon.svg">
+  <script type="module" crossorigin src="/acresheet/assets/index-CpEsN93v.js"></script>
+  <link rel="stylesheet" crossorigin href="/acresheet/assets/index-DVIC8k89.css">
+</head>
+<body>
+<header class="bar"><a class="brand" href="/acresheet/">Acresheet</a><nav><a href="#price">Price</a><a href="#questions">Questions</a></nav></header>
+<main>
+<section class="hero">
+<div>
+<h1>KMZ to DXF, in real coordinates</h1>
+<p class="lead">Drop in a KMZ or KML and save a DXF for AutoCAD, Civil 3D, BricsCAD or QGIS. Folders become layers, outlines come in closed, and names come along as text.</p>
+<label id="drop"><input id="file" type="file" accept=".kmz,.kml"><strong>Choose a KMZ or KML file</strong><span>or drop it anywhere on this page</span></label>
+<p class="under"><button id="sample" type="button" class="link">Try it with a sample map</button> No account. Your file stays on your computer.</p>
+<p id="status" role="status" aria-live="polite"></p>
+</div>
+<img class="shot" src="/acresheet/sample-sheet.jpg" width="1400" height="1081" alt="A finished map sheet: an aerial photo with an outlined tract, three meadows, a road and gates, beside a legend listing the acreage of each.">
+</section>
+
+<section id="workspace" hidden aria-label="Your map">
+<div class="stage"><div id="notes"></div><div id="preview"></div></div>
+<form id="options" autocomplete="off">
+<fieldset><legend>Sheet</legend>
+<label>Title<input name="title" type="text" maxlength="120"></label>
+<label>Prepared for<input name="preparedFor" type="text" maxlength="80"></label>
+<label>Prepared by<input name="preparedBy" type="text" maxlength="80"></label>
+<label>Date<input name="date" type="text" maxlength="40"></label>
+<label>Logo<input id="logo" type="file" accept="image/*"></label>
+</fieldset>
+<fieldset class="pairs"><legend>Map</legend>
+<label>Background<select name="backdrop"><option value="photo">Aerial photo</option><option value="topo">Topographic</option><option value="plain">No background</option></select></label>
+<label>Scale<select name="scale"></select></label>
+<label>Paper<select name="paper"><option value="letter">Letter</option><option value="tabloid">Tabloid 11 × 17</option><option value="a4">A4</option><option value="a3">A3</option></select></label>
+<label>Direction<select name="orientation"><option value="landscape">Landscape</option><option value="portrait">Portrait</option></select></label>
+<label>Units<select name="units"><option value="us">Acres and feet</option><option value="metric">Hectares and metres</option></select></label>
+<label class="check"><input name="labels" type="checkbox"> Names on the map</label>
+<p class="note" id="backdrop-note"></p><p class="note" id="fit-note"></p>
+</fieldset>
+<fieldset><legend>What’s on it</legend><ul id="features"></ul><p class="note" id="features-more"></p></fieldset>
+<div class="get">
+<p class="note warn" id="print-note"></p>
+<div id="buy">
+<button type="button" class="main" data-buy="one">Get the clean PDF, $19</button>
+<p class="note">No watermark, and a more detailed aerial photo where one is available. Pay once for this file, then change and download it as often as you like.</p>
+<button type="button" class="second" data-buy="year">Every map for a year, $99</button>
+<button type="button" class="second" data-pdf>Download with watermark, free</button>
+</div>
+<div id="paid" hidden>
+<div id="ask" class="ask" role="status" hidden><p><strong>No charge.</strong> Acresheet is in a free trial run, so your clean PDF is unlocked. Would you have paid $19 for this map?</p><p><button type="button" class="second" data-answer="yes">Yes</button> <button type="button" class="second" data-answer="no">No</button></p></div>
+<button type="button" class="main" data-pdf>Download the PDF</button><p class="note" id="paid-note"></p>
+</div>
+<p class="also">Also free:</p>
+<div class="exports"><button type="button" class="second" id="csv">Spreadsheet</button><button type="button" class="second" id="dxf">CAD (DXF)</button><button type="button" class="second" id="gpx">GPS (GPX)</button></div>
+</div>
+</form>
+</section>
+
+<section class="text"><h2>What is in the drawing</h2>
+<table><thead><tr><th>In the KMZ</th><th>In the DXF</th></tr></thead><tbody>
+<tr><td>Folder</td><td>Layer with the same name</td></tr>
+<tr><td>Polygon</td><td>Closed polyline. Holes are separate closed polylines</td></tr>
+<tr><td>Path</td><td>Open polyline</td></tr>
+<tr><td>Pin</td><td>Point</td></tr>
+<tr><td>Name</td><td>Text beside the shape</td></tr></tbody></table>
+<h2>Coordinates</h2>
+<p>The drawing uses UTM on WGS84, in the zone at the middle of your map. The page tells you which zone when it saves. Pick “Acres and feet” for feet or “Hectares and metres” for metres. These are international feet, 0.3048 metres exactly.</p>
+<p>It is not State Plane. To line it up with a State Plane drawing, assign the UTM zone in Civil 3D or QGIS and transform it. UTM distances differ from distances on the ground by up to about 1 part in 1,000, so do not stake from this file.</p></section>
+
+<section class="text" id="price">
+<h2>Price</h2>
+<p><strong>$19 for one file</strong>, with as many changes and downloads as you need. <strong>$99 for a year</strong> of unlimited files. The watermarked PDF, the spreadsheet and the CAD and GPS files are free.</p>
+</section>
+
+<section class="text" id="questions">
+<h2>Questions</h2>
+<details><summary>Does my file get uploaded?</summary><p>No. It is opened inside your browser. To fetch the aerial photo, your browser sends the corner coordinates of the map to the U.S. Geological Survey and, for the detailed photo, to Microsoft’s public map library. Your shapes and names are never sent.</p></details>
+<details><summary>Do you track me?</summary><p>We keep simple totals, such as how many files were opened, with a free counting service. They hold no names, files or places, and nothing is counted if your browser asks not to be tracked.</p></details>
+<details><summary>How do I get a KMZ out of Google Earth?</summary><p>In Google Earth Pro, right-click the folder or place in the list on the left and choose Save Place As. In Google Earth on the web, open the project menu and export it as a KML file.</p></details>
+<details><summary>Where do the photos cover?</summary><p>Aerial photos cover the lower 48 states and come from the USDA and USGS. Alaska, Hawaii and Puerto Rico get a topographic background. Anywhere else, the sheet has no background, and the shapes, scale and measurements still work.</p></details>
+<details><summary>Is this a survey?</summary><p>No. The acreage is as good as the lines in your file. For a sale, a permit or a boundary dispute, hire a licensed surveyor.</p></details>
+</section>
+</main>
+<footer>
+<nav aria-label="More tools"><a href="/acresheet/">KMZ to PDF</a><a href="/acresheet/kmz-to-excel/">KMZ to Excel</a><a href="/acresheet/kml-area-calculator/">KML area calculator</a><a href="/acresheet/google-earth-legend-and-scale/">Add a legend and scale</a><a href="/acresheet/google-earth-pro-alternative/">After Google Earth Pro</a><a href="/acresheet/kmz-viewer/">KMZ viewer</a><a href="/acresheet/kmz-to-gpx/">KMZ to GPX</a></nav>
+<p>Not affiliated with Google. Google Earth is a trademark of Google LLC.</p>
+</footer>
+</body>
+</html>
